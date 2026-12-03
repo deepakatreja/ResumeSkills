@@ -1,0 +1,20 @@
+defaults: {layout: oneline, bold: [jd, tech], bold_per_bullet: 2}
+current:
+  note: "As written today"
+  bold: [current]
+  bold_per_bullet: 99
+A_group:
+  note: "Skills by family, bullets grouped by theme, bold JD keywords then tools"
+  skills_cluster: family
+  exp_cluster: group
+B_subheads:
+  note: "A + italic sub-headings + tool names"
+  skills_cluster: family
+  exp_cluster: subhead
+  prefer: [tech]
+C_results:
+  note: "A, but bold results then metrics, result-first wording"
+  skills_cluster: family_jd
+  exp_cluster: group
+  bold: [result, metric]
+  prefer: [result_first]

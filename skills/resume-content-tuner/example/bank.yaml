@@ -1,0 +1,126 @@
+# Fictional example bank (Alex Morgan). Try:
+#   python3 ../scripts/assemble.py bank.yaml profiles.yaml --out out --pdf --fit
+#   python3 ../scripts/compare.py bank.yaml out --names current A_group B_subheads C_results --sheet out/sheet.png
+header:
+  name: ALEX MORGAN
+  contact: ["Pune, India", "alex.morgan@example.com", "+91 00000 00000"]
+  link: {url: "https://www.linkedin.com/in/example", text: "linkedin.com/in/example"}
+
+jd_keywords:
+  forecasting: [forecast]
+  data pipelines: [pipeline]
+  model validation: [validation]
+  geospatial: [geospatial, GeoPandas, rasterio]
+  climate / weather data: [rainfall, weather, climate]
+  A/B testing: [A/B]
+  mentoring: [mentor]
+  cloud (AWS): [AWS]
+
+themes:
+  forecasting: Forecasting
+  pipelines: Data pipelines & validation
+  geospatial: Geospatial
+  experiments: Experiments
+  leadership: Leadership
+
+summary:
+  default: "Data scientist with 5 years building [[forecasting models|k,*]], [[geospatial pipelines|k,*]] and [[model validation|k,*]] for public-sector and research clients. Turned rainfall, temperature and [[satellite data|*]] into reproducible [[Python|*]] and [[SQL|*]] workflows used by agronomists, and mentored analysts on testing and code review."
+
+skills:
+  families: [Programming & data, Time-series forecasting, Machine learning, Geospatial, Cloud & delivery]
+  items:
+    python:   {name: "Python (pandas, NumPy, xarray)", family: Programming & data, jd: true}
+    sql:      {name: "SQL (PostgreSQL)", family: Programming & data, proof: [SQL]}
+    pyspark:  {name: PySpark, family: Programming & data}
+    jupyter:  {name: Jupyter, family: Programming & data, proof: [notebook]}
+    sarima:   {name: SARIMA, family: Time-series forecasting, jd: true}
+    prophet:  {name: Prophet, family: Time-series forecasting}
+    lstm:     {name: LSTM, family: Time-series forecasting}
+    gbm:      {name: gradient boosting, family: Machine learning}
+    sklearn:  {name: scikit-learn, family: Machine learning}
+    geopandas: {name: GeoPandas, family: Geospatial, jd: true}
+    shapely:  {name: Shapely, family: Geospatial}
+    rasterio: {name: rasterio, family: Geospatial, jd: true}
+    netcdf:   {name: NetCDF, family: Geospatial}
+    aws:      {name: "AWS (S3, Lambda)", family: Cloud & delivery, jd: true, proof: [AWS]}
+    docker:   {name: Docker, family: Cloud & delivery}
+  flat:
+    - {label: "Languages & data", items: [python, sql, pyspark, jupyter]}
+    - {label: "Forecasting & ML", items: [sarima, prophet, gbm, lstm, sklearn]}
+    - {label: "Geospatial", items: [geopandas, shapely, rasterio, netcdf]}
+    - {label: "Cloud & delivery", items: [aws, docker]}
+
+sections:
+  - {title: Summary, kind: summary}
+  - {title: Technical Skills, kind: skills}
+  - title: Experience
+    entries:
+      - id: ExampleAnalytics
+        org: Example Analytics Pvt Ltd
+        title: Senior Data Scientist
+        place: Pune, India
+        dates: Jan 2022 -- Present
+        bullets:
+          - id: onset
+            theme: forecasting
+            priority: 1
+            source: fictional
+            text: "Built a district-level [[rainfall-onset model|p,k]] for a state agriculture department from [[40 years of gridded data|*,m]], cutting forecast error by [[18%|*,r,m]] against the climatology baseline"
+            alt:
+              result_first: "Cut rainfall-onset forecast error by [[18%|r,m]] against the climatology baseline with a district-level [[SARIMA|t]] model built from [[40 years of gridded data|m]] for a state agriculture department"
+              tech: "Built a district-level [[rainfall-onset model|p,k]] with [[SARIMA|t]] and [[xarray|t]] from [[40 years of gridded data|m]], cutting forecast error by [[18%|r,m]] against the climatology baseline"
+          - id: pipeline
+            theme: pipelines
+            priority: 1
+            source: fictional
+            text: "Productionized a monthly [[data pipeline|*,k,p]] on [[AWS|t,k]] over [[~12M weather-station records|*,m]], with automated checks that caught [[95%|*,r,m]] of bad sensor readings before publication"
+          - id: benchmark
+            theme: pipelines
+            priority: 1
+            source: fictional
+            text: "Designed the [[validation protocol|*,k,p]] and public benchmark for three competing forecast products, now used in quarterly reviews with [[2 government agencies|*,c]]"
+          - id: mentor
+            theme: leadership
+            priority: 2
+            source: fictional
+            text: "[[Mentored 4 analysts|k]] through code reviews and weekly sessions on testing, packaging and reproducible notebooks"
+      - id: ExampleConsulting
+        org: Example Consulting
+        title: Data Scientist
+        place: Bengaluru, India
+        dates: Jul 2019 -- Dec 2021
+        bullets:
+          - id: claims
+            theme: forecasting
+            priority: 1
+            source: fictional
+            text: "Forecast crop-insurance claims for [[3 states|*,m]] with [[SARIMA|t]] and [[gradient boosting|t]] at [[~85% accuracy|*,m]] for reserve planning"
+          - id: dashboard
+            theme: geospatial
+            priority: 1
+            source: fictional
+            text: "Built a [[geospatial dashboard|p,k]] joining [[1.2M|*,m]] farm plots to soil and rainfall layers with [[GeoPandas|t]] and [[rasterio|t]]; used daily by [[60 field officers|*,r]]"
+          - id: abtest
+            theme: experiments
+            priority: 2
+            source: fictional
+            text: "Ran an [[A/B test|*,k]] of SMS advisory wording with [[8,000 farmers|*,m]], raising follow-through on sowing advice by [[11%|*,r,m]]"
+  - title: Education
+    entries:
+      - id: EIT
+        org: Example Institute of Technology
+        title: B.Tech in Computer Science
+        place: Delhi, India
+        dates: 2015 -- 2019
+        lines:
+          - ["Merit scholarship", "Final-year project on monsoon-onset prediction with satellite imagery"]
+  - title: Leadership & Awards
+    bullets:
+      - id: promotions
+        theme: leadership
+        priority: 2
+        text: "Two promotions in five years; best-paper award at a national data-science workshop (2023)"
+      - id: club
+        theme: leadership
+        priority: 2
+        text: "Founded a student analytics club ([[120 members|*,m]]); organized a 300-person climate-data hackathon"

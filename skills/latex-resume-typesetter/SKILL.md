@@ -19,11 +19,11 @@ For the words on the page (bullets, keywords, tailoring), use `resume-bullet-wri
 
 | File | Purpose |
 |---|---|
-| `template/resume.tex` | The tested template, with three switches and every fix built in. Fictional sample content. |
+| `template/resume.tex` | The tested template, with four switches and every fix built in. Fictional sample content. |
 | `scripts/build_variants.py` | Builds every combination of the switches, runs automatic checks, renders PNGs and 2x2 comparison sheets |
 | `report/REPORT.md` | Plain-language study: how 16 designs were built, checked and scored, with screenshots |
 
-## The three switches
+## The four switches
 
 Set them at the top of `template/resume.tex`, or from the command line without editing:
 
@@ -36,12 +36,16 @@ pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\def\ResumeHeadings{sma
 | `\ResumeFont` | `xcharter` (serif), `source` (Source Sans), `helvetica`, `fira` (Fira Sans) | `xcharter` |
 | `\ResumeAlign` | `justified` (both edges straight), `ragged` (straight left edge, natural right edge) | `justified` |
 | `\ResumeHeadings` | `smallcaps`, `caps` (ALL CAPS) | `smallcaps` |
+| `\ResumeLayout` | `oneline` (Company \| Title \| Place … dates), `stacked` (Company … dates, then *Title* … *Place* on a second line) | `oneline` |
 
 **Which to choose** (from the study in `report/REPORT.md`):
 - **XCharter + justified + small caps** scored best (46/50). It reads like an academic paper, which suits research, policy, university and consulting roles.
 - **Source Sans + ragged + small caps** came second (45/50) and is the best sans-serif choice, suited to tech companies and startups.
 - Pair **serif with justified** and **sans-serif with ragged**. Sans fonts showed visibly squeezed or stretched lines when justified.
 - Small caps beat ALL CAPS in every font.
+- `stacked` gives the title and place their own line (italic). It reads more calmly but costs one line per role; use `oneline` when space is tight.
+
+To change the content itself (clustering, what to bold, fewer bullets), use `resume-content-tuner`, which renders through this template.
 
 ## Fixed settings (same for every design)
 
@@ -79,7 +83,7 @@ pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\def\ResumeHeadings{sma
    apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra lmodern poppler-utils
    ```
    `texlive-fonts-extra` (about 630 MB download) provides XCharter, Source Sans and Fira. Overleaf already has them.
-2. **Fill the template.** Copy `template/resume.tex`, replace the sample content, and keep using `\role{Company}{Title}{Place}{Dates}` and `\textendash{}` in dates.
+2. **Fill the template.** Copy `template/resume.tex`, replace the sample content, and keep using `\role{Company}{Title}{Place}{Dates}` (and `\subrole{Title}{Place}{Dates}` for another title at the same employer) and `\textendash{}` in dates.
 3. **Build every design and run the checks:**
    ```bash
    python3 scripts/build_variants.py resume.tex --out variants/ --keywords "forecasting models" "Python" "SQL"

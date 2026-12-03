@@ -2,13 +2,15 @@
 %  One-page ATS-friendly resume template (pdfLaTeX)
 %  Part of the latex-resume-typesetter skill.
 %
-%  THREE SWITCHES. Change the defaults below, or override them from the
+%  FOUR SWITCHES. Change the defaults below, or override them from the
 %  command line without editing this file, e.g.:
 %    pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\input{resume.tex}"
 %
 %  \ResumeFont      xcharter | source | helvetica | fira
 %  \ResumeAlign     justified | ragged
 %  \ResumeHeadings  smallcaps | caps
+%  \ResumeLayout    oneline (Company | Title | Place .... dates)
+%                   stacked (Company .... dates / Title .... Place, two lines)
 %
 %  Tested default (scored best, 46/50): xcharter + justified + smallcaps
 %  Best sans-serif default (45/50):     source   + ragged    + smallcaps
@@ -16,6 +18,7 @@
 \providecommand{\ResumeFont}{xcharter}
 \providecommand{\ResumeAlign}{justified}
 \providecommand{\ResumeHeadings}{smallcaps}
+\providecommand{\ResumeLayout}{oneline}
 
 \documentclass[10pt,a4paper]{article}   % body text size: 10pt (resume-formatter minimum)
 \usepackage[a4paper,margin=0.5in]{geometry}
@@ -77,7 +80,15 @@
 % height. A typed | dips below the text; a drawn \rule renders unevenly (1 or 2 pixels wide
 % depending on where it lands on screen). The glyph renders evenly and stays a real | for ATS.
 \newcommand{\sep}{\hspace{0.5em}\resizebox{\width}{\fontcharht\font`l}{\raisebox{\depth}{\bfseries\textbar}}\hspace{0.5em}}
-\newcommand{\role}[4]{\par\addvspace{3pt}\textbf{#1}\sep #2\sep #3 \hfill {\small #4}\par}
+% \role{Company}{Title}{Place}{Dates}: a new employer.
+% \subrole{Title}{Place}{Dates}: another title at the same employer (no company name repeated).
+\ifdefstring{\ResumeLayout}{stacked}{%
+  \newcommand{\role}[4]{\par\addvspace{3pt}\textbf{#1}\hfill{\small #4}\\\textit{#2}\hfill{\small\textit{#3}}\par}%
+  \newcommand{\subrole}[3]{\par\addvspace{3pt}\textit{#1}\hfill{\small\textit{#2}\sep #3}\par}%
+}{%
+  \newcommand{\role}[4]{\par\addvspace{3pt}\textbf{#1}\sep #2\sep #3 \hfill {\small #4}\par}%
+  \newcommand{\subrole}[3]{\par\addvspace{3pt}\textit{#1}\sep #2 \hfill {\small #3}\par}%
+}
 
 % Type scale (name : heading : role : body) = 21 : 12 : 10 : 10  (about 2.1 : 1.2 : 1 : 1)
 \begin{document}
