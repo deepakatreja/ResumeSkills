@@ -37,9 +37,13 @@ B:        {note: "A + result-first", exp_cluster: subhead, prefer: [result_first
 | "Group LSTM, SARIMA… together" | `skills_cluster: family` |
 | "Keep bullets of the same kind together" | `exp_cluster: group` or `subhead` |
 | "Highlight the tech stack / tools" | `bold: [tech, jd]` (+ `prefer: [tech]` to name more tools) |
-| "Highlight results" | `bold: [result, metric]` |
+| "Highlight results" | `bold: [result, metric]`, or `[result, jd, tech]` to keep one JD keyword per bullet too |
 | "Too much bold" | `bold_per_bullet: 1` |
 | "Fewer bullets" | `max_priority: 1` or `max_bullets` |
 | "More / less quantified" | `prefer: [rich]` / `[lean]` (write those alternatives in the bank) |
 | "Lead with impact" | `prefer: [result_first]` |
 | "Merge these two" | a merged bullet with `only_if: <flag>`, originals with `not_if: <flag>`, profile `flags: [<flag>]` |
+
+## Bold order decides who gets the slots
+
+With `bold_per_bullet: 2`, the first tag in `bold` that a bullet has takes the first slot. Many bullets carry two JD-keyword phrases, so `bold: [jd, result, tech]` never bolds a result: the JD phrases fill both slots. To make sure each bullet shows its outcome, put `result` first: `bold: [result, jd, tech]` gives one result plus the top JD keyword.
