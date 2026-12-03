@@ -30,13 +30,15 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 | [resume-version-manager](/skills/resume-version-manager) | Track different resume versions, maintain master resume, manage tailored versions |
 | [creative-portfolio-resume](/skills/creative-portfolio-resume) | Balance visual design with ATS compatibility for creative roles |
 | [resume-section-builder](/skills/resume-section-builder) | Create targeted sections optimized for different experience levels and roles |
+| [cold-email-writer](/skills/cold-email-writer) | Write personalized cold outreach emails to hiring managers and founders |
+| [application-form-filler](/skills/application-form-filler) | Fill out job application form fields with tailored answers from your CV and the job description |
 
 ## Installation
 
 ### Option 1: CLI Install (Recommended)
 
 ```bash
-# Install all 20 skills globally (works across all projects)
+# Install all 22 skills globally (works across all projects)
 npx skills add Paramchoudhary/ResumeSkills -g -y
 
 # Install to current project only
@@ -120,12 +122,14 @@ Once installed, just ask your AI assistant to help with resume tasks:
 - `resume-tailor` - Customize for specific jobs
 - `resume-version-manager` - Track multiple versions
 - `offer-comparison-analyzer` - Compare job offers
+- `application-form-filler` - Answer application form questions
 
 ### Supporting Documents
 - `cover-letter-generator` - Personalized cover letters
 - `linkedin-profile-optimizer` - LinkedIn optimization
 - `portfolio-case-study-writer` - Portfolio content
 - `reference-list-builder` - Professional references
+- `cold-email-writer` - Cold outreach to hiring managers
 
 ### Interview & Negotiation
 - `interview-prep-generator` - STAR stories and practice

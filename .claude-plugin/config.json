@@ -128,6 +128,18 @@
       "path": "skills/resume-section-builder/SKILL.md",
       "description": "Build targeted resume sections",
       "triggers": ["resume sections", "skills section", "summary section", "experience section"]
+    },
+    {
+      "name": "cold-email-writer",
+      "path": "skills/cold-email-writer/SKILL.md",
+      "description": "Write personalized cold outreach emails to hiring managers and founders",
+      "triggers": ["cold email", "reach out", "intro email", "outreach", "contact hiring manager"]
+    },
+    {
+      "name": "application-form-filler",
+      "path": "skills/application-form-filler/SKILL.md",
+      "description": "Fill out job application form fields with tailored answers",
+      "triggers": ["fill this out", "what do I write here", "answer this question", "application form", "form field"]
     }
   ],
   "categories": [
@@ -137,11 +149,11 @@
     },
     {
       "name": "Job Search Strategy",
-      "skills": ["job-description-analyzer", "resume-tailor", "resume-version-manager", "offer-comparison-analyzer"]
+      "skills": ["job-description-analyzer", "resume-tailor", "resume-version-manager", "offer-comparison-analyzer", "application-form-filler"]
     },
     {
       "name": "Supporting Documents",
-      "skills": ["cover-letter-generator", "linkedin-profile-optimizer", "portfolio-case-study-writer", "reference-list-builder"]
+      "skills": ["cover-letter-generator", "linkedin-profile-optimizer", "portfolio-case-study-writer", "reference-list-builder", "cold-email-writer"]
     },
     {
       "name": "Interview & Negotiation",
