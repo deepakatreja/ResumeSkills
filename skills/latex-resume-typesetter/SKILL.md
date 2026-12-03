@@ -70,7 +70,7 @@ pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\def\ResumeHeadings{sma
 7. **Fira Sans defaults to old-style numbers** ("4 years" sits low). Load it with `lining`.
 8. **Small caps need a font that has them.** XCharter, Source Sans and Fira have real small caps; Helvetica's are weaker, so it gains the least from them.
 9. **Heading too close to its rule.** `\vspace` of -4pt or more under the heading makes the text sit on the line; -2pt leaves visible air.
-10. **A typed `|` dips below the text.** The pipe character hangs below the baseline, so between "Company | Title | Place" it pokes under the line the words sit on. The template uses `\sep`, a thin rule from the baseline to ascender height (`\rule{0.6pt}{\fontcharht\font`l}`), with spaces around it so the fields stay separate in extracted text.
+10. **A typed `|` dips below the text.** The pipe character hangs below the baseline, so between "Company | Title | Place" it pokes under the line the words sit on. The template uses `\sep`, a thin rule from the baseline to ascender height (`\rule{1pt}{\fontcharht\font`l}`), with spaces around it so the fields stay separate in extracted text.
 
 ## Workflow
 
