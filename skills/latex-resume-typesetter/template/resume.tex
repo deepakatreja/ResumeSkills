@@ -46,6 +46,7 @@
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \linespread{1.06}
@@ -72,9 +73,10 @@
 \setlist[itemize]{before={\setlength{\LastLineSkip}{0pt plus 0.8\linewidth}},leftmargin=14pt,itemsep=0.5pt,topsep=1pt,parsep=0pt,label=\textbullet}
 
 % ---- Role line: Company | Title | Place .......... dates ---------------
-% Separator: a thin rule from the baseline up to ascender height (top of l). A typed | dips
-% below the baseline under the text; this one doesn't. Spaces around it keep fields apart for ATS.
-\newcommand{\sep}{\hspace{0.55em}\rule{1pt}{\fontcharht\font`l}\hspace{0.55em}}
+% Separator: the font's own bold | glyph, raised to sit on the baseline and resized to ascender
+% height. A typed | dips below the text; a drawn \rule renders unevenly (1 or 2 pixels wide
+% depending on where it lands on screen). The glyph renders evenly and stays a real | for ATS.
+\newcommand{\sep}{\hspace{0.5em}\resizebox{\width}{\fontcharht\font`l}{\raisebox{\depth}{\bfseries\textbar}}\hspace{0.5em}}
 \newcommand{\role}[4]{\par\addvspace{3pt}\textbf{#1}\sep #2\sep #3 \hfill {\small #4}\par}
 
 % Type scale (name : heading : role : body) = 21 : 12 : 10 : 10  (about 2.1 : 1.2 : 1 : 1)
