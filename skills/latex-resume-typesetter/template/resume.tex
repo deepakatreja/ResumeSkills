@@ -1,0 +1,119 @@
+% =====================================================================
+%  One-page ATS-friendly resume template (pdfLaTeX)
+%  Part of the latex-resume-typesetter skill.
+%
+%  THREE SWITCHES. Change the defaults below, or override them from the
+%  command line without editing this file, e.g.:
+%    pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\input{resume.tex}"
+%
+%  \ResumeFont      xcharter | source | helvetica | fira
+%  \ResumeAlign     justified | ragged
+%  \ResumeHeadings  smallcaps | caps
+%
+%  Tested default (scored best, 46/50): xcharter + justified + smallcaps
+%  Best sans-serif default (45/50):     source   + ragged    + smallcaps
+% =====================================================================
+\providecommand{\ResumeFont}{xcharter}
+\providecommand{\ResumeAlign}{justified}
+\providecommand{\ResumeHeadings}{smallcaps}
+
+\documentclass[10pt,a4paper]{article}   % body text size: 10pt (resume-formatter minimum)
+\usepackage[a4paper,margin=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{etoolbox}
+
+% ---- Fonts ----------------------------------------------------------
+% HELVETICA WARNING: most templates write \usepackage[scaled]{helvet}.
+% "scaled" shrinks Helvetica to 95%, so "10pt" text is really 9.5pt,
+% below the 10pt readability minimum. Load it WITHOUT [scaled].
+\ifdefstring{\ResumeFont}{xcharter}{\usepackage{XCharter}}{}
+\ifdefstring{\ResumeFont}{source}{\usepackage[default]{sourcesanspro}}{}
+\ifdefstring{\ResumeFont}{helvetica}{\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}}{}
+% Fira: "lining" gives full-height numbers (the default old-style ones sit low: "4 years", "$50B")
+\ifdefstring{\ResumeFont}{fira}{\usepackage[sfdefault,book,lining]{FiraSans}}{}
+
+% ---- Micro-typography and ATS safety -----------------------------------
+\usepackage[protrusion=true,expansion=true]{microtype}  % smoother line endings
+\DisableLigatures{encoding=*,family=*}  % keep "fi", "ff" as real letters for ATS keyword search.
+% NOTE: this also disables the "--" -> en dash ligature. Always write \textendash{}
+% (or \textendash) for date ranges, never "--", or the PDF will show two hyphens.
+\input{glyphtounicode}
+\pdfgentounicode=1     % text copies/extracts as real Unicode
+\pdfinterwordspaceon   % real space characters between words (ATS text extraction)
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+
+% ---- Line wrapping ----------------------------------------------------
+% No hyphenation: a split keyword ("geo-spatial") can break ATS matching.
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+% Let LaTeX loosen spacing instead of pushing text into the margin.
+% (Keep these on their OWN line: anything after a % on a line is ignored.)
+\emergencystretch=3em \tolerance=1000
+\ifdefstring{\ResumeAlign}{ragged}
+  {\usepackage[newcommands]{ragged2e}\AtBeginDocument{\RaggedRight}\newcommand{\LastLineSkip}{\RaggedRightParfillskip}}
+  {\newcommand{\LastLineSkip}{\parfillskip}}
+
+% ---- Section headings: 12pt bold, 12pt above, 0.5pt rule 2pt below, 5pt to content
+\ifdefstring{\ResumeHeadings}{caps}{\newcommand{\HeadCase}{\MakeUppercase}}{\newcommand{\HeadCase}{\scshape}}
+% The rule is wrapped in { } because nested [ ] inside titlesec's optional argument breaks parsing.
+\titleformat{\section}{\fontsize{12}{14}\selectfont\bfseries}{}{0pt}{\HeadCase}[{\vspace{-2pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+
+% ---- Bullets: tight, and no one-word last lines -------------------------
+% The "last line at least ~20% wide" rule is applied ONLY inside bullet lists.
+% Applied globally it stretches short one-line headings into "L E T T E R  S P A C I N G".
+\setlist[itemize]{before={\setlength{\LastLineSkip}{0pt plus 0.8\linewidth}},leftmargin=14pt,itemsep=0.5pt,topsep=1pt,parsep=0pt,label=\textbullet}
+
+% ---- Role line: Company | Title | Place .......... dates ---------------
+\newcommand{\role}[4]{\par\addvspace{3pt}\textbf{#1} \,|\, #2 \,|\, #3 \hfill {\small #4}\par}
+
+% Type scale (name : heading : role : body) = 21 : 12 : 10 : 10  (about 2.1 : 1.2 : 1 : 1)
+\begin{document}
+
+\begin{center}
+{\fontsize{21}{25}\selectfont\bfseries ALEX MORGAN}\\[4pt]
+Pune, India \,|\, alex.morgan@example.com \,|\, +91 00000 00000 \,|\, \href{https://www.linkedin.com/in/example}{\textcolor{blue!60!black}{linkedin.com/in/example}}
+\end{center}
+
+\section{Summary}
+Data scientist with 5 years building \textbf{forecasting models}, \textbf{geospatial pipelines} and \textbf{model validation} for public-sector and research clients. Turned rainfall, temperature and \textbf{satellite data} into reproducible \textbf{Python} and \textbf{SQL} workflows used by agronomists, and mentored analysts on testing and code review.
+
+\section{Technical Skills}
+\textbf{Languages \& data:} Python (pandas, NumPy, xarray), SQL (PostgreSQL), PySpark, Jupyter\\
+\textbf{Forecasting \& ML:} SARIMA, Prophet, gradient boosting, LSTM, scikit-learn\\
+\textbf{Geospatial:} GeoPandas, Shapely, rasterio, NetCDF, GeoJSON\\
+\textbf{Cloud \& delivery:} AWS (S3, Lambda), Docker, Git, CI testing, model validation reports
+
+\section{Experience}
+\role{Example Analytics Pvt Ltd}{Senior Data Scientist}{Pune, India}{Jan 2022 \textendash{} Present}
+\begin{itemize}
+\item Built a district-level rainfall-onset model for a state agriculture department from \textbf{40 years of gridded data}, cutting forecast error by \textbf{18\%} against the climatology baseline
+\item Productionized a monthly \textbf{data pipeline} over \textbf{$\sim$12M weather-station records}, with automated checks that caught \textbf{95\%} of bad sensor readings before publication
+\item Designed the \textbf{validation protocol} and public benchmark for three competing forecast products, now used in quarterly reviews with \textbf{2 government agencies}
+\item Mentored \textbf{4 analysts} through code reviews and weekly sessions on testing, packaging and reproducible notebooks
+\end{itemize}
+\role{Example Consulting}{Data Scientist}{Bengaluru, India}{Jul 2019 \textendash{} Dec 2021}
+\begin{itemize}
+\item Forecast crop-insurance claims for \textbf{3 states} with SARIMA and gradient boosting at \textbf{$\sim$85\% accuracy} for reserve planning
+\item Built a geospatial dashboard joining \textbf{1.2M} farm plots to soil and rainfall layers; used daily by \textbf{60 field officers}
+\item Ran an \textbf{A/B test} of SMS advisory wording with \textbf{8,000 farmers}, raising follow-through on sowing advice by \textbf{11\%}
+\end{itemize}
+
+\section{Education}
+\role{Example Institute of Technology}{B.Tech in Computer Science}{Delhi, India}{2015 \textendash{} 2019}
+Merit scholarship \,|\, Final-year project on monsoon-onset prediction with satellite imagery
+
+\section{Leadership \& Awards}
+\begin{itemize}
+\item Two promotions in five years; best-paper award at a national data-science workshop (2023)
+\item Founded a student analytics club (\textbf{120 members}); organized a 300-person climate-data hackathon
+\end{itemize}
+
+\end{document}

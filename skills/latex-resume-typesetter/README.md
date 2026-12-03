@@ -1,0 +1,10 @@
+# latex-resume-typesetter
+
+A one-page, ATS-safe LaTeX resume with a tested design, three switches (font, alignment, heading style), and a script that builds and checks every combination.
+
+- **[SKILL.md](SKILL.md)**: how to use it, the fixed settings, and the traps (including Helvetica's hidden 95% scaling)
+- **[report/REPORT.md](report/REPORT.md)**: the plain-language study of 16 designs, with screenshots and the scoring table
+- **[template/resume.tex](template/resume.tex)**: the template (fictional sample content)
+- **[scripts/build_variants.py](scripts/build_variants.py)**: builds all designs, runs the checks, makes comparison sheets
+
+![Winning design](report/img/fig_winner_xcharter_justified_smallcaps.jpg)

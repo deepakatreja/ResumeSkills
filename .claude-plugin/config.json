@@ -140,6 +140,12 @@
       "path": "skills/application-form-filler/SKILL.md",
       "description": "Fill out job application form fields with tailored answers",
       "triggers": ["fill this out", "what do I write here", "answer this question", "application form", "form field"]
+    },
+    {
+      "name": "latex-resume-typesetter",
+      "path": "skills/latex-resume-typesetter/SKILL.md",
+      "description": "Typeset a one-page ATS-safe LaTeX resume with a tested design and compare font, alignment and heading variants",
+      "triggers": ["LaTeX resume", "pdflatex", "Overleaf resume", "resume typography", "resume font", "justified vs ragged"]
     }
   ],
   "categories": [
@@ -161,7 +167,7 @@
     },
     {
       "name": "Specialized Roles",
-      "skills": ["tech-resume-optimizer", "executive-resume-writer", "academic-cv-builder", "creative-portfolio-resume", "career-changer-translator"]
+      "skills": ["tech-resume-optimizer", "executive-resume-writer", "academic-cv-builder", "creative-portfolio-resume", "career-changer-translator", "latex-resume-typesetter"]
     }
   ]
 }

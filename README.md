@@ -32,10 +32,11 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 | [resume-section-builder](/skills/resume-section-builder) | Create targeted sections optimized for different experience levels and roles |
 | [cold-email-writer](/skills/cold-email-writer) | Write personalized cold outreach emails to hiring managers and founders |
 | [application-form-filler](/skills/application-form-filler) | Fill out job application form fields with tailored answers from your CV and the job description |
+| [latex-resume-typesetter](/skills/latex-resume-typesetter) | Typeset a one-page ATS-safe LaTeX resume with a tested design; compare font, alignment and heading variants ([study](/skills/latex-resume-typesetter/report/REPORT.md)) |
 
 ## Installation
 
-### Claude Code plugin (all 22 skills)
+### Claude Code plugin (all 23 skills)
 
 In Claude Code, add this repo as a plugin marketplace, then install the plugin:
 
@@ -51,12 +52,12 @@ claude plugin marketplace add deepakatreja/resumeskills
 claude plugin install resumeskills@deepakatreja
 ```
 
-Restart Claude Code (or run `/reload-plugins`) and all 22 skills are available, namespaced as `resumeskills:<skill-name>` (for example `/resumeskills:resume-tailor`). To pull later changes: `claude plugin marketplace update deepakatreja` and `claude plugin update resumeskills@deepakatreja`.
+Restart Claude Code (or run `/reload-plugins`) and all 23 skills are available, namespaced as `resumeskills:<skill-name>` (for example `/resumeskills:resume-tailor`). To pull later changes: `claude plugin marketplace update deepakatreja` and `claude plugin update resumeskills@deepakatreja`.
 
 ### Option 1: CLI Install
 
 ```bash
-# Install all 22 skills globally (works across all projects)
+# Install all 23 skills globally (works across all projects)
 npx skills add Paramchoudhary/ResumeSkills -g -y
 
 # Install to current project only
@@ -159,6 +160,7 @@ Once installed, just ask your AI assistant to help with resume tasks:
 - `academic-cv-builder` - Academic positions
 - `creative-portfolio-resume` - Design/creative roles
 - `career-changer-translator` - Career transitions
+- `latex-resume-typesetter` - LaTeX typesetting and design comparison
 
 ## Why These Skills Matter
 
