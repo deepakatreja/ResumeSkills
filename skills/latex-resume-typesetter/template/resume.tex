@@ -72,14 +72,17 @@
 \setlist[itemize]{before={\setlength{\LastLineSkip}{0pt plus 0.8\linewidth}},leftmargin=14pt,itemsep=0.5pt,topsep=1pt,parsep=0pt,label=\textbullet}
 
 % ---- Role line: Company | Title | Place .......... dates ---------------
-\newcommand{\role}[4]{\par\addvspace{3pt}\textbf{#1} \,|\, #2 \,|\, #3 \hfill {\small #4}\par}
+% Separator: a thin rule from the baseline up to ascender height (top of l). A typed | dips
+% below the baseline under the text; this one doesn't. Spaces around it keep fields apart for ATS.
+\newcommand{\sep}{\hspace{0.55em}\rule{0.6pt}{\fontcharht\font`l}\hspace{0.55em}}
+\newcommand{\role}[4]{\par\addvspace{3pt}\textbf{#1}\sep #2\sep #3 \hfill {\small #4}\par}
 
 % Type scale (name : heading : role : body) = 21 : 12 : 10 : 10  (about 2.1 : 1.2 : 1 : 1)
 \begin{document}
 
 \begin{center}
 {\fontsize{21}{25}\selectfont\bfseries ALEX MORGAN}\\[4pt]
-Pune, India \,|\, alex.morgan@example.com \,|\, +91 00000 00000 \,|\, \href{https://www.linkedin.com/in/example}{\textcolor{blue!60!black}{linkedin.com/in/example}}
+Pune, India\sep alex.morgan@example.com\sep +91 00000 00000\sep \href{https://www.linkedin.com/in/example}{\textcolor{blue!60!black}{linkedin.com/in/example}}
 \end{center}
 
 \section{Summary}
@@ -108,7 +111,7 @@ Data scientist with 5 years building \textbf{forecasting models}, \textbf{geospa
 
 \section{Education}
 \role{Example Institute of Technology}{B.Tech in Computer Science}{Delhi, India}{2015 \textendash{} 2019}
-Merit scholarship \,|\, Final-year project on monsoon-onset prediction with satellite imagery
+Merit scholarship\sep Final-year project on monsoon-onset prediction with satellite imagery
 
 \section{Leadership \& Awards}
 \begin{itemize}
