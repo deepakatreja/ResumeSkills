@@ -35,7 +35,25 @@ Skills are markdown files that give AI agents specialized knowledge and workflow
 
 ## Installation
 
-### Option 1: CLI Install (Recommended)
+### Claude Code plugin (all 22 skills)
+
+In Claude Code, add this repo as a plugin marketplace, then install the plugin:
+
+```
+/plugin marketplace add deepakatreja/resumeskills
+/plugin install resumeskills@deepakatreja
+```
+
+Or from a terminal:
+
+```bash
+claude plugin marketplace add deepakatreja/resumeskills
+claude plugin install resumeskills@deepakatreja
+```
+
+Restart Claude Code (or run `/reload-plugins`) and all 22 skills are available, namespaced as `resumeskills:<skill-name>` (for example `/resumeskills:resume-tailor`). To pull later changes: `claude plugin marketplace update deepakatreja` and `claude plugin update resumeskills@deepakatreja`.
+
+### Option 1: CLI Install
 
 ```bash
 # Install all 22 skills globally (works across all projects)

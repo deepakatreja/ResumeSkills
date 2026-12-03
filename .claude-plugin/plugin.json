@@ -1,0 +1,12 @@
+{
+  "name": "resumeskills",
+  "version": "1.1.0",
+  "description": "22 resume and job-search skills: ATS optimization, bullet writing, tailoring, cover letters, cold emails, application forms, LinkedIn, interview prep, salary negotiation and more",
+  "author": {
+    "name": "Deepak Atreja"
+  },
+  "homepage": "https://github.com/deepakatreja/resumeskills",
+  "repository": "https://github.com/deepakatreja/resumeskills",
+  "license": "MIT",
+  "keywords": ["resume", "cv", "ats", "job-search", "cover-letter", "interview", "linkedin", "career"]
+}
