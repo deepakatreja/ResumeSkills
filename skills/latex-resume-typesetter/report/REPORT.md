@@ -1,5 +1,7 @@
 # How Should a One-Page Resume Look? Testing 16 Designs of the Same Resume
 
+> **Update:** the template's default font is now **Source Serif 4** (`\ResumeFont{sourceserif}`). XCharter still won this study on overall looks, but a later close-up test showed its only Bold is light and looks grey next to the body text, so bolded keywords don't stand out in a quick skim. Source Serif 4 keeps the same serif, justified, small-caps look with a real heavy Bold. The study below is unchanged.
+
 *A plain-language study report from the `latex-resume-typesetter` skill. No typography background needed.*
 
 ---

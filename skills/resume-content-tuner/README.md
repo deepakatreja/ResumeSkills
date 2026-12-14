@@ -7,7 +7,7 @@ Tune what a resume says and what stands out, with dials instead of rewrites.
 3. `scripts/assemble.py` builds each variant as LaTeX through the `latex-resume-typesetter` template, renders it, and fits it to one page by dropping the least JD-relevant optional bullets (never by shrinking type).
 4. `scripts/compare.py` reports the variants side by side: checks, clustering, bold-skim, JD keyword map, orphan skills, invented numbers, bullets that break when reordered, and a screenshot sheet.
 
-Needs Python 3 with PyYAML (and Pillow for sheets), plus pdflatex and poppler-utils for `--pdf`.
+Needs Python 3 with PyYAML (and Pillow for sheets), plus lualatex (or pdflatex) and poppler-utils for `--pdf`.
 
 ```bash
 cd example

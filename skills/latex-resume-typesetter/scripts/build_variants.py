@@ -4,10 +4,11 @@ template, run automatic quality checks, and make comparison sheets.
 
 Usage:
   python3 build_variants.py resume.tex --out variants/ \
-      [--fonts xcharter source helvetica fira] [--align justified ragged] \
+      [--fonts sourceserif xcharter source helvetica fira] [--engine auto|lualatex|pdflatex] [--align justified ragged] \
       [--headings smallcaps caps] [--keywords "forecasting models" "Python"]
 
-Needs: pdflatex (TeX Live with texlive-fonts-extra for XCharter/Source/Fira),
+Needs: lualatex or pdflatex (TeX Live with texlive-fonts-extra; lualatex is needed for
+the real Source Serif 4, pdflatex falls back to Source Serif Pro),
 pdftotext and pdftoppm (poppler-utils). Optional: Pillow for contact sheets.
 Writes <out>/<font>_<align>_<headings>.pdf/.png, report.csv, and sheet_<font>.png.
 """
@@ -23,14 +24,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tex")
     ap.add_argument("--out", default="variants")
-    ap.add_argument("--fonts", nargs="+", default=["xcharter", "source", "helvetica", "fira"])
+    ap.add_argument("--fonts", nargs="+", default=["sourceserif", "xcharter", "source", "helvetica", "fira"])
+    ap.add_argument("--engine", default="auto", choices=["auto", "lualatex", "pdflatex"],
+                    help="auto = lualatex if installed, else pdflatex")
     ap.add_argument("--align", nargs="+", default=["justified", "ragged"])
     ap.add_argument("--headings", nargs="+", default=["smallcaps", "caps"])
     ap.add_argument("--keywords", nargs="*", default=[], help="phrases that must survive text extraction")
     ap.add_argument("--dpi", type=int, default=100)
     a = ap.parse_args()
 
-    for tool in ("pdflatex", "pdftotext", "pdftoppm", "pdfinfo"):
+    engine = a.engine if a.engine != "auto" else ("lualatex" if shutil.which("lualatex") else "pdflatex")
+    for tool in (engine, "pdftotext", "pdftoppm", "pdfinfo"):
         if not shutil.which(tool):
             sys.exit(f"missing tool: {tool}")
     tex = os.path.abspath(a.tex); out = os.path.abspath(a.out)
@@ -39,7 +43,7 @@ def main():
     for font, align, head in itertools.product(a.fonts, a.align, a.headings):
         job = f"{font}_{align}_{head}"
         defs = rf"\def\ResumeFont{{{font}}}\def\ResumeAlign{{{align}}}\def\ResumeHeadings{{{head}}}"
-        r = run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"-jobname={job}",
+        r = run([engine, "-interaction=nonstopmode", "-halt-on-error", f"-jobname={job}",
                  f"-output-directory={out}", defs + rf"\input{{{tex}}}"], cwd=os.path.dirname(tex))
         pdf = os.path.join(out, job + ".pdf")
         if r.returncode or not os.path.exists(pdf):

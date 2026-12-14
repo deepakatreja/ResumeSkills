@@ -1,22 +1,26 @@
 % =====================================================================
-%  One-page ATS-friendly resume template (pdfLaTeX)
+%  One-page ATS-friendly resume template (LuaLaTeX or pdfLaTeX)
 %  Part of the latex-resume-typesetter skill.
 %
 %  FIVE SWITCHES. Change the defaults below, or override them from the
 %  command line without editing this file, e.g.:
-%    pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\input{resume.tex}"
+%    lualatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\input{resume.tex}"
 %
-%  \ResumeFont      xcharter | source | helvetica | fira
+%  \ResumeFont      sourceserif | xcharter | source | helvetica | fira
+%                   sourceserif = Source Serif 4 under LuaLaTeX/XeLaTeX (real heavy Bold,
+%                   real small caps); under pdfLaTeX it falls back to Source Serif Pro,
+%                   the same design without optical sizes. Everything else works in both.
 %  \ResumeAlign     justified | ragged
 %  \ResumeHeadings  smallcaps | caps   (applies to the name too: type it as 'Alex Morgan')
 %  \ResumeLayout    oneline (Company | Title | Place .... dates)
 %                   stacked (Company .... dates / Title .... Place, two lines)
 %  \ResumeSep       bullet (•) | pipe (bold |, sits on the baseline) | dot (·) | space
 %
-%  Tested default (scored best, 46/50): xcharter + justified + smallcaps
-%  Best sans-serif default (45/50):     source   + ragged    + smallcaps
+%  Default: sourceserif + justified + smallcaps. XCharter scored best in the original
+%  test (46/50) but has only a light Bold, which barely stands out in a 6-second skim.
+%  Best sans-serif (45/50): source + ragged + smallcaps
 % =====================================================================
-\providecommand{\ResumeFont}{xcharter}
+\providecommand{\ResumeFont}{sourceserif}
 \providecommand{\ResumeAlign}{justified}
 \providecommand{\ResumeHeadings}{smallcaps}
 \providecommand{\ResumeLayout}{oneline}
@@ -24,14 +28,36 @@
 
 \documentclass[10pt,a4paper]{article}   % body text size: 10pt (resume-formatter minimum)
 \usepackage[a4paper,margin=0.5in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{etoolbox}
+\usepackage{iftex}
+% Source Serif 4 is an OpenType font: LuaLaTeX/XeLaTeX load it with fontspec.
+% Every other font (and pdfLaTeX) uses the classic T1 route.
+\newif\ifOTFSerif
+\ifPDFTeX\else\ifdefstring{\ResumeFont}{sourceserif}{\OTFSeriftrue}{}\fi
+\ifOTFSerif
+  \usepackage{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\fi
 
 % ---- Fonts ----------------------------------------------------------
 % HELVETICA WARNING: most templates write \usepackage[scaled]{helvet}.
 % "scaled" shrinks Helvetica to 95%, so "10pt" text is really 9.5pt,
 % below the 10pt readability minimum. Load it WITHOUT [scaled].
+% Source Serif: "Numbers=Lining"/"lining" gives full-height numbers (its default ones dip: "4 years").
+% Needs the OpenType files SourceSerif4-*.otf (TeX Live package "sourceserif4", or put them
+% next to this file); if they are missing it falls back to Source Serif Pro.
+\ifdefstring{\ResumeFont}{sourceserif}{%
+  \ifOTFSerif
+    \IfFontExistsTF{SourceSerif4-Regular.otf}
+      {\setmainfont{SourceSerif4}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-It,
+         BoldFont=*-Bold,BoldItalicFont=*-BoldIt,Numbers=Lining]}
+      {\usepackage[lining]{sourceserifpro}}%
+  \else
+    \usepackage[lining]{sourceserifpro}%
+  \fi}{}
+% XCharter: a fine serif, but its only Bold is light (looks grey next to the body text).
 \ifdefstring{\ResumeFont}{xcharter}{\usepackage{XCharter}}{}
 \ifdefstring{\ResumeFont}{source}{\usepackage[default]{sourcesanspro}}{}
 \ifdefstring{\ResumeFont}{helvetica}{\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}}{}
@@ -43,9 +69,11 @@
 \DisableLigatures{encoding=*,family=*}  % keep "fi", "ff" as real letters for ATS keyword search.
 % NOTE: this also disables the "--" -> en dash ligature. Always write \textendash{}
 % (or \textendash) for date ranges, never "--", or the PDF will show two hyphens.
-\input{glyphtounicode}
-\pdfgentounicode=1     % text copies/extracts as real Unicode
-\pdfinterwordspaceon   % real space characters between words (ATS text extraction)
+\ifPDFTeX   % (LuaLaTeX already writes Unicode text and real spaces)
+  \input{glyphtounicode}
+  \pdfgentounicode=1     % text copies/extracts as real Unicode
+  \pdfinterwordspaceon   % real space characters between words (ATS text extraction)
+\fi
 
 \usepackage{enumitem}
 \usepackage{titlesec}

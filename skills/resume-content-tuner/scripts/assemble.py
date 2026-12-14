@@ -23,7 +23,7 @@ TAG_ALIASES = {"t": "tech", "tech": "tech", "tool": "tech", "p": "product", "pro
 SPAN = re.compile(r"\[\[(.+?)\|([^\]]+)\]\]")
 
 DEFAULT_PROFILE = {
-    "font": "xcharter", "align": "justified", "headings": "smallcaps", "layout": "stacked", "sep": "bullet",
+    "font": "sourceserif", "align": "justified", "headings": "smallcaps", "layout": "stacked", "sep": "bullet",
     "skills_cluster": "flat",      # flat | family | family_jd
     "exp_cluster": "none",         # none | group | lead | subhead
     "theme_order": "jd",           # "jd" (most JD-tagged theme first) or a list of theme ids
@@ -227,11 +227,13 @@ def assemble(bank, prof, template):
     return pre + "\n".join(body) + "\n", rec
 
 # ---------------------------------------------------------------- checks
+ENGINE = "pdflatex"
+
 def run(cmd, cwd=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
 
 def compile_and_check(out, name):
-    r = run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", name + ".tex"], cwd=out)
+    r = run([ENGINE, "-interaction=nonstopmode", "-halt-on-error", name + ".tex"], cwd=out)
     pdf = os.path.join(out, name + ".pdf")
     if r.returncode or not os.path.exists(pdf):
         return {"status": "COMPILE FAILED", "log_tail": r.stdout[-800:]}
@@ -267,7 +269,9 @@ def main():
     profs = yaml.safe_load(open(a.profiles))
     base = {**DEFAULT_PROFILE, **(profs.pop("defaults", None) or {})}
     os.makedirs(a.out, exist_ok=True)
-    if a.pdf and not shutil.which("pdflatex"): sys.exit("pdflatex not found (see latex-resume-typesetter install step)")
+    global ENGINE
+    ENGINE = "lualatex" if shutil.which("lualatex") else "pdflatex"   # lualatex gives the real Source Serif 4
+    if a.pdf and not shutil.which(ENGINE): sys.exit("lualatex/pdflatex not found (see latex-resume-typesetter install step)")
     ids = [b["id"] for b in all_bullets(bank)]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup: sys.exit(f"duplicate bullet ids: {sorted(dup)}")
