@@ -8,7 +8,7 @@
 %
 %  \ResumeFont      xcharter | source | helvetica | fira
 %  \ResumeAlign     justified | ragged
-%  \ResumeHeadings  smallcaps | caps
+%  \ResumeHeadings  smallcaps | caps   (applies to the name too: type it as 'Alex Morgan')
 %  \ResumeLayout    oneline (Company | Title | Place .... dates)
 %                   stacked (Company .... dates / Title .... Place, two lines)
 %  \ResumeSep       bullet (•) | pipe (bold |, sits on the baseline) | dot (·) | space
@@ -66,7 +66,7 @@
   {\usepackage[newcommands]{ragged2e}\AtBeginDocument{\RaggedRight}\newcommand{\LastLineSkip}{\RaggedRightParfillskip}}
   {\newcommand{\LastLineSkip}{\parfillskip}}
 
-% ---- Section headings: 12pt bold, 12pt above, 0.5pt rule 2pt below, 5pt to content
+% ---- Section headings (and the name): small caps or ALL CAPS. 12pt bold, 12pt above, 0.5pt rule 2pt below, 5pt to content
 \ifdefstring{\ResumeHeadings}{caps}{\newcommand{\HeadCase}{\MakeUppercase}}{\newcommand{\HeadCase}{\scshape}}
 % The rule is wrapped in { } because nested [ ] inside titlesec's optional argument breaks parsing.
 \titleformat{\section}{\fontsize{12}{14}\selectfont\bfseries}{}{0pt}{\HeadCase}[{\vspace{-2pt}\titlerule[0.5pt]}]
@@ -103,7 +103,7 @@
 \begin{document}
 
 \begin{center}
-{\fontsize{21}{25}\selectfont\bfseries ALEX MORGAN}\\[4pt]
+{\fontsize{21}{25}\selectfont\bfseries\HeadCase{Alex Morgan}}\\[4pt]
 Pune, India\sep alex.morgan@example.com\sep +91 00000 00000\sep \href{https://www.linkedin.com/in/example}{\textcolor{blue!60!black}{linkedin.com/in/example}}
 \end{center}
 

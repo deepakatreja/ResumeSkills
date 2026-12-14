@@ -4,7 +4,7 @@ One YAML file holds every fact once. Variants are made by dials, not by rewritin
 
 ```yaml
 header:
-  name: ALEX MORGAN
+  name: Alex Morgan        # normal case; the headings dial sets small caps or ALL CAPS
   contact: ["Pune, India", "alex@example.com"]
   link: {url: "https://www.linkedin.com/in/example", text: "linkedin.com/in/example"}
 

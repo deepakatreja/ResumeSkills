@@ -189,7 +189,7 @@ def assemble(bank, prof, template):
     pre = defs + "\n" + pre  # \def before \providecommand wins
     h = bank["header"]
     body = [r"\begin{document}", r"\begin{center}",
-            r"{\fontsize{21}{25}\selectfont\bfseries " + tex_escape(h["name"]) + r"}\\[4pt]"]
+            r"{\fontsize{21}{25}\selectfont\bfseries\HeadCase{" + tex_escape(h["name"]) + r"}}\\[4pt]"]  # name follows the headings switch
     contact = [tex_escape(c) for c in h.get("contact", [])]
     if h.get("link"):
         contact.append(r"\href{" + h["link"]["url"] + r"}{\textcolor{blue!60!black}{" + tex_escape(h["link"]["text"]) + "}}")

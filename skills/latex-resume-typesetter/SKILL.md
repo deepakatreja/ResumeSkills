@@ -35,8 +35,8 @@ pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\def\ResumeHeadings{sma
 |---|---|---|
 | `\ResumeFont` | `xcharter` (serif), `source` (Source Sans), `helvetica`, `fira` (Fira Sans) | `xcharter` |
 | `\ResumeAlign` | `justified` (both edges straight), `ragged` (straight left edge, natural right edge) | `justified` |
-| `\ResumeHeadings` | `smallcaps`, `caps` (ALL CAPS) | `smallcaps` |
-| `\ResumeSep` | `bullet` (•), `pipe` (bold \|, sits on the baseline), `dot` (·), `space` (wide gap only) | `bullet` |
+| `\ResumeHeadings` | `smallcaps`, `caps` (ALL CAPS); applies to section headings **and the name** (type the name in normal case) | `smallcaps` |
+| `\ResumeSep` | `bullet` (• middle dot), `pipe` (bold \|, sits on the baseline), `dot` (·), `space` (wide gap only) | `bullet` |
 | `\ResumeLayout` | `oneline` (Company \| Title \| Place … dates), `stacked` (Company … dates, then *Title* … *Place* on a second line) | `oneline` |
 
 **Which to choose** (from the study in `report/REPORT.md`):

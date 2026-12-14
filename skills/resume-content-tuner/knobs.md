@@ -27,7 +27,7 @@ B:        {note: "A + result-first", exp_cluster: subhead, prefer: [result_first
 | `drop` | list of bullet ids | Leave these out |
 | `tools_line` | true · false | Adds an italic "Tools: …" line under each role from its tech-tagged phrases |
 | `layout` | `oneline` · `stacked` | Role line: "Company \| Title \| Place … dates" or two lines |
-| `sep` | `bullet` (default) · `pipe` · `dot` · `space` | Separator between fields on the contact and role lines |
+| `sep` | `bullet` (• middle dot, default) · `pipe` · `dot` · `space` | Separator between fields on the contact and role lines |
 | `font`, `align`, `headings` | see `latex-resume-typesetter` | Page design |
 | `note` | text | Shown in the comparison report |
 
