@@ -13,7 +13,7 @@ B:        {note: "A + result-first", exp_cluster: subhead, prefer: [result_first
 |---|---|---|
 | `skills_cluster` | `flat` (the bank's `skills.flat` lines, i.e. today's layout) · `family` (grouped by each skill's `family`, in `skills.families` order) · `family_jd` (families with most JD-relevant skills first; JD skills first inside each line) | Skills section lines |
 | `exp_cluster` | `none` (bank order) · `group` (bullets of the same theme next to each other, no labels) · `subhead` (group + small italic theme line above each group) · `lead` (group + italic "Theme:" at the start of each bullet) | Bullet order and labels inside each role |
-| `theme_order` | `jd` (theme with most JD-tagged phrases first) · a list of theme ids | Which group comes first |
+| `theme_order` | `jd` (theme whose bullets cover the most distinct JD keywords first) · a list of theme ids | Which group comes first |
 | `subhead_min` | number (default 1) | Groups smaller than this get no sub-heading |
 | `bold` | ordered list of tags: `jd`, `tech`, `product`, `result`, `metric`, `client`, `current` | Which tagged phrases may be bold, highest priority first |
 | `bold_per_bullet` | 0 · 1 · 2 (default) · 99 | Max bold phrases per bullet (summary: all matching, if `bold_summary`) |

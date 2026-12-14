@@ -1,20 +1,12 @@
-# Fictional example bank (Alex Morgan). Try:
-#   python3 ../scripts/assemble.py bank.yaml profiles.yaml --out out --pdf --fit
-#   python3 ../scripts/compare.py bank.yaml out --names current A_group B_subheads C_results --sheet out/sheet.png
+# Fictional example bank (Alex Morgan): facts only, reused for every job. The job's
+# keywords live in jd.yaml, which tags matching phrases as JD keywords at build time. Try:
+#   python3 ../scripts/assemble.py bank.yaml --jd jd.yaml --jd-check
+#   python3 ../scripts/assemble.py bank.yaml profiles.yaml --jd jd.yaml --out out --pdf --fit
+#   python3 ../scripts/compare.py bank.yaml out --jd jd.yaml --names current A_group B_subheads C_results --sheet out/sheet.png
 header:
   name: Alex Morgan     # type in normal case; small caps / ALL CAPS come from the headings dial
   contact: ["Pune, India", "alex.morgan@example.com", "+91 00000 00000"]
   link: {url: "https://www.linkedin.com/in/example", text: "linkedin.com/in/example"}
-
-jd_keywords:
-  forecasting: [forecast]
-  data pipelines: [pipeline]
-  model validation: [validation]
-  geospatial: [geospatial, GeoPandas, rasterio]
-  climate / weather data: [rainfall, weather, climate]
-  A/B testing: [A/B]
-  mentoring: [mentor]
-  cloud (AWS): [AWS]
 
 themes:
   forecasting: Forecasting
@@ -24,25 +16,25 @@ themes:
   leadership: Leadership
 
 summary:
-  default: "Data scientist with 5 years building [[forecasting models|k,*]], [[geospatial pipelines|k,*]] and [[model validation|k,*]] for public-sector and research clients. Turned rainfall, temperature and [[satellite data|*]] into reproducible [[Python|*]] and [[SQL|*]] workflows used by agronomists, and mentored analysts on testing and code review."
+  default: "Data scientist with 5 years building [[forecasting models|*]], [[geospatial pipelines|*]] and [[model validation|*]] for public-sector and research clients. Turned rainfall, temperature and [[satellite data|*]] into reproducible [[Python|*]] and [[SQL|*]] workflows used by agronomists, and mentored analysts on testing and code review."
 
 skills:
   families: [Programming & data, Time-series forecasting, Machine learning, Geospatial, Cloud & delivery]
   items:
-    python:   {name: "Python (pandas, NumPy, xarray)", family: Programming & data, jd: true}
+    python:   {name: "Python (pandas, NumPy, xarray)", family: Programming & data}
     sql:      {name: "SQL (PostgreSQL)", family: Programming & data, proof: [SQL]}
     pyspark:  {name: PySpark, family: Programming & data}
     jupyter:  {name: Jupyter, family: Programming & data, proof: [notebook]}
-    sarima:   {name: SARIMA, family: Time-series forecasting, jd: true}
+    sarima:   {name: SARIMA, family: Time-series forecasting}
     prophet:  {name: Prophet, family: Time-series forecasting}
     lstm:     {name: LSTM, family: Time-series forecasting}
     gbm:      {name: gradient boosting, family: Machine learning}
     sklearn:  {name: scikit-learn, family: Machine learning}
-    geopandas: {name: GeoPandas, family: Geospatial, jd: true}
+    geopandas: {name: GeoPandas, family: Geospatial}
     shapely:  {name: Shapely, family: Geospatial}
-    rasterio: {name: rasterio, family: Geospatial, jd: true}
+    rasterio: {name: rasterio, family: Geospatial}
     netcdf:   {name: NetCDF, family: Geospatial}
-    aws:      {name: "AWS (S3, Lambda)", family: Cloud & delivery, jd: true, proof: [AWS]}
+    aws:      {name: "AWS (S3, Lambda)", family: Cloud & delivery, proof: [AWS]}
     docker:   {name: Docker, family: Cloud & delivery}
   flat:
     - {label: "Languages & data", items: [python, sql, pyspark, jupyter]}
@@ -65,25 +57,25 @@ sections:
             theme: forecasting
             priority: 1
             source: fictional
-            text: "Built a district-level [[rainfall-onset model|p,k]] for a state agriculture department from [[40 years of gridded data|*,m]], cutting forecast error by [[18%|*,r,m]] against the climatology baseline"
+            text: "Built a district-level [[rainfall-onset model|p]] for a state agriculture department from [[40 years of gridded data|*,m]], cutting forecast error by [[18%|*,r,m]] against the climatology baseline"
             alt:
               result_first: "Cut rainfall-onset forecast error by [[18%|r,m]] against the climatology baseline with a district-level [[SARIMA|t]] model built from [[40 years of gridded data|m]] for a state agriculture department"
-              tech: "Built a district-level [[rainfall-onset model|p,k]] with [[SARIMA|t]] and [[xarray|t]] from [[40 years of gridded data|m]], cutting forecast error by [[18%|r,m]] against the climatology baseline"
+              tech: "Built a district-level [[rainfall-onset model|p]] with [[SARIMA|t]] and [[xarray|t]] from [[40 years of gridded data|m]], cutting forecast error by [[18%|r,m]] against the climatology baseline"
           - id: pipeline
             theme: pipelines
             priority: 1
             source: fictional
-            text: "Productionized a monthly [[data pipeline|*,k,p]] on [[AWS|t,k]] over [[~12M weather-station records|*,m]], with automated checks that caught [[95%|*,r,m]] of bad sensor readings before publication"
+            text: "Productionized a monthly [[data pipeline|*,p]] on [[AWS|t]] over [[~12M weather-station records|*,m]], with automated checks that caught [[95%|*,r,m]] of bad sensor readings before publication"
           - id: benchmark
             theme: pipelines
             priority: 1
             source: fictional
-            text: "Designed the [[validation protocol|*,k,p]] and public benchmark for three competing forecast products, now used in quarterly reviews with [[2 government agencies|*,c]]"
+            text: "Designed the [[validation protocol|*,p]] and public benchmark for three competing forecast products, now used in quarterly reviews with [[2 government agencies|*,c]]"
           - id: mentor
             theme: leadership
             priority: 2
             source: fictional
-            text: "[[Mentored 4 analysts|k]] through code reviews and weekly sessions on testing, packaging and reproducible notebooks"
+            text: "Mentored 4 analysts through code reviews and weekly sessions on testing, packaging and reproducible notebooks"
       - id: ExampleConsulting
         org: Example Consulting
         title: Data Scientist
@@ -99,12 +91,12 @@ sections:
             theme: geospatial
             priority: 1
             source: fictional
-            text: "Built a [[geospatial dashboard|p,k]] joining [[1.2M|*,m]] farm plots to soil and rainfall layers with [[GeoPandas|t]] and [[rasterio|t]]; used daily by [[60 field officers|*,r]]"
+            text: "Built a [[geospatial dashboard|p]] joining [[1.2M|*,m]] farm plots to soil and rainfall layers with [[GeoPandas|t]] and [[rasterio|t]]; used daily by [[60 field officers|*,r]]"
           - id: abtest
             theme: experiments
             priority: 2
             source: fictional
-            text: "Ran an [[A/B test|*,k]] of SMS advisory wording with [[8,000 farmers|*,m]], raising follow-through on sowing advice by [[11%|*,r,m]]"
+            text: "Ran an [[A/B test|*]] of SMS advisory wording with [[8,000 farmers|*,m]], raising follow-through on sowing advice by [[11%|*,r,m]]"
   - title: Education
     entries:
       - id: EIT

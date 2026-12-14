@@ -11,7 +11,7 @@
       "name": "resumeskills",
       "source": "./",
       "description": "All 24 resume and job-search skills: ATS optimization, bullet writing, tailoring, cover letters, cold emails, application forms, LinkedIn, interview prep, salary negotiation, LaTeX typesetting, content tuning and more",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "productivity"
     }
   ]

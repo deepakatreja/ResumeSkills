@@ -2,8 +2,13 @@
 """Assemble resume variants from a tagged bullet bank and dial profiles.
 
 Usage:
-  python3 assemble.py bank.yaml profiles.yaml --out variants/ [--only A B] [--pdf]
+  python3 assemble.py bank.yaml profiles.yaml --jd jd.yaml --out variants/ [--only A B] [--pdf] [--fit]
       [--template ../../latex-resume-typesetter/template/resume.tex]
+  python3 assemble.py bank.yaml --jd jd.yaml --jd-check     (JD keyword evidence report only)
+
+bank.yaml holds the person's facts (reused for every job); jd.yaml holds one job's
+keywords, extra phrases to treat as JD matches, and priority changes. Phrases that
+match the JD get the "jd" tag automatically, so the bank needs no k tags.
 
 For each profile it writes <out>/<name>.tex and <out>/<name>.json (the rendered
 content, used by compare.py). With --pdf it also compiles <name>.pdf and
@@ -19,7 +24,7 @@ DEFAULT_TEMPLATE = os.path.join(HERE, "..", "..", "latex-resume-typesetter", "te
 TAG_ALIASES = {"t": "tech", "tech": "tech", "tool": "tech", "p": "product", "product": "product",
                "r": "result", "result": "result", "m": "metric", "metric": "metric",
                "c": "client", "client": "client", "k": "jd", "jd": "jd", "keyword": "jd",
-               "*": "current", "now": "current"}   # "*" = bold in the resume as it is today
+               "*": "current", "now": "current", "current": "current"}   # "*" = bold in the resume as it is today
 SPAN = re.compile(r"\[\[(.+?)\|([^\]]+)\]\]")
 
 DEFAULT_PROFILE = {
@@ -90,6 +95,65 @@ def render_marked(text, prof, limit=None):
     spans = [{"phrase": plain(ph), "tags": tags} for ph, tags in chunks if tags]
     return "".join(tex), bold, spans
 
+# ---------------------------------------------------------------- JD overlay
+def _retag(text, pats, phrases):
+    """Add the jd tag to spans matching a keyword pattern or a JD phrase; wrap JD phrases found in plain text."""
+    out = []
+    for ph, tags in parse_spans(text):
+        if tags is None:
+            if phrases:   # one pass, longest phrase first, so wrapped phrases never nest
+                alt = "|".join(re.escape(x) for x in sorted(phrases, key=len, reverse=True))
+                ph = re.sub(r"(?<!\w)(" + alt + r")(?!\w)", r"[[\1|jd]]", ph, flags=re.I)
+            out.append(ph)
+        else:
+            low = ph.lower()
+            if "jd" not in tags and (any(p in low for p in pats) or any(x.lower() in low for x in phrases)):
+                tags = tags + ["jd"]
+            out.append("[[" + ph + "|" + ",".join(tags) + "]]")
+    return "".join(out)
+
+def apply_jd(bank, jd):
+    """Merge a per-job jd.yaml into the bank (in memory). Returns the bank."""
+    kws = {k: (v or [k]) for k, v in (jd.get("keywords") or {}).items()}
+    pats = [x.lower() for v in kws.values() for x in v]
+    phrases = list(jd.get("phrases") or [])
+    bank["jd_keywords"] = kws
+    bank["jd_role"] = jd.get("role", "")
+    for k, v in list((bank.get("summary") or {}).items()):
+        bank["summary"][k] = _retag(v, pats, phrases)
+    prio = jd.get("priority") or {}
+    for b in all_bullets(bank):
+        b["text"] = _retag(b["text"], pats, phrases)
+        for k, v in list((b.get("alt") or {}).items()):
+            b["alt"][k] = _retag(v, pats, phrases)
+        if b["id"] in prio: b["priority"] = prio[b["id"]]
+    unknown = set(prio) - {b["id"] for b in all_bullets(bank)}
+    if unknown: sys.exit(f"jd.yaml priority: unknown bullet ids {sorted(unknown)}")
+    listed = set(jd.get("skills") or [])
+    for key, it in (bank.get("skills") or {}).get("items", {}).items():
+        it["jd"] = key in listed or any(p in it["name"].lower() for p in pats)
+    return bank
+
+def load_bank(bank_path, jd_path=None):
+    bank = yaml.safe_load(open(bank_path))
+    if jd_path: apply_jd(bank, yaml.safe_load(open(jd_path)) or {})
+    return bank
+
+def jd_check(bank):
+    """Plain-language evidence report: which JD keywords the bank proves, and where."""
+    kws = {k: (v or [k]) for k, v in (bank.get("jd_keywords") or {}).items()}
+    bl = list(all_bullets(bank))
+    skills = " ".join(it["name"] for it in (bank.get("skills") or {}).get("items", {}).values()).lower()
+    summ = " ".join((bank.get("summary") or {}).values())
+    print(f"JD check{(': ' + bank['jd_role']) if bank.get('jd_role') else ''}")
+    for k, pats in kws.items():
+        hit = lambda t: any(p.lower() in plain(t).lower() for p in pats)
+        ids = [b["id"] for b in bl if hit(b["text"]) or any(hit(v) for v in (b.get("alt") or {}).values())]
+        where = (f"bullets: {', '.join(ids)}" if ids else
+                 "skills/summary only (no bullet proves it)" if (hit(summ) or any(p.lower() in skills for p in pats)) else
+                 "NO EVIDENCE: ask the user")
+        print(f"  {'ok ' if ids else '-- '} {k}: {where}")
+
 # ---------------------------------------------------------------- selection
 def pick_text(b, prof):
     for key in prof["prefer"]:
@@ -107,13 +171,18 @@ def theme_rank(bank, prof):
     themes = list((bank.get("themes") or {}).keys())
     if isinstance(prof["theme_order"], list):
         order = prof["theme_order"] + [t for t in themes if t not in prof["theme_order"]]
-    else:  # "jd": themes with most JD-tagged phrases first, ties keep bank order
-        score = {t: 0 for t in themes}
+    else:  # "jd": themes covering the most distinct JD keywords first, ties keep bank order
+        kws = bank.get("jd_keywords") or {}
+        hits = {t: set() for t in themes}
         for b in all_bullets(bank):
             th = primary_theme(b)
-            if th in score:
-                score[th] += sum(1 for _, tags in parse_spans(b["text"]) if tags and "jd" in tags)
-        order = sorted(themes, key=lambda t: (-score[t], themes.index(t)))
+            if th not in hits: continue
+            if kws:
+                low = plain(b["text"]).lower()
+                hits[th] |= {k for k, pats in kws.items() if any(p.lower() in low for p in (pats or [k]))}
+            else:  # old bank without keywords: count k-tagged phrases
+                hits[th] |= {ph.lower() for ph, tags in parse_spans(b["text"]) if tags and "jd" in tags}
+        order = sorted(themes, key=lambda t: (-len(hits[t]), themes.index(t)))
     return {t: i for i, t in enumerate(order)}
 
 def primary_theme(b):
@@ -257,7 +326,9 @@ def compile_and_check(out, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("bank"); ap.add_argument("profiles")
+    ap.add_argument("bank"); ap.add_argument("profiles", nargs="?")
+    ap.add_argument("--jd", help="per-job jd.yaml: keywords, phrases, priority changes")
+    ap.add_argument("--jd-check", action="store_true", help="only print which JD keywords the bank proves")
     ap.add_argument("--out", default="variants")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--pdf", action="store_true")
@@ -265,7 +336,10 @@ def main():
     ap.add_argument("--fit", action="store_true",
                     help="if a variant runs over one page, drop optional bullets (priority 2+, fewest JD keywords first) until it fits")
     a = ap.parse_args()
-    bank = yaml.safe_load(open(a.bank))
+    bank = load_bank(a.bank, a.jd)
+    if a.jd_check:
+        jd_check(bank); return
+    if not a.profiles: sys.exit("profiles.yaml is required unless --jd-check")
     profs = yaml.safe_load(open(a.profiles))
     base = {**DEFAULT_PROFILE, **(profs.pop("defaults", None) or {})}
     os.makedirs(a.out, exist_ok=True)

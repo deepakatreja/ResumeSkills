@@ -1,16 +1,12 @@
 # Bullet bank format
 
-One YAML file holds every fact once. Variants are made by dials, not by rewriting.
+Two files: **`bank.yaml`** holds every fact about the person once, and is reused for every job. **`jd.yaml`** holds one job's keywords and priorities. Variants are made by dials, not by rewriting.
 
 ```yaml
 header:
   name: Alex Morgan        # normal case; the headings dial sets small caps or ALL CAPS
   contact: ["Pune, India", "alex@example.com"]
   link: {url: "https://www.linkedin.com/in/example", text: "linkedin.com/in/example"}
-
-jd_keywords:                 # keyword: [text patterns that count as a match, case-insensitive]
-  forecasting: [forecast]
-  geospatial: [geospatial, GeoPandas]
 
 themes:                      # id: label used in sub-headings (order = tie-break order)
   pipelines: Data pipelines
@@ -44,9 +40,9 @@ sections:
         bullets:
           - id: rainfall
             theme: forecasting          # or [forecasting, geospatial]: first one is used for grouping
-            priority: 1                 # 1 must keep, 2 optional, 3 first to go
-            source: "Master resume, rainfall project"
-            text: "Built a [[rainfall-onset model|p,k]] with [[SARIMA|t]] at [[~80% accuracy|m]]"
+            priority: 1                 # 1 must keep, 2 optional, 3 first to go (jd.yaml can change it per job)
+            source: "Master resume, rainfall project"   # or "user answer, 2026-12-14"
+            text: "Built a [[rainfall-onset model|p]] with [[SARIMA|t]] at [[~80% accuracy|m]]"
             alt:
               lean: "..."
               result_first: "..."
@@ -73,7 +69,7 @@ Write `[[phrase|tags]]` around any phrase that could be bold. Tags (comma-separa
 | `r` | result / outcome | `[[30 days to 4--5\|r,m]]` |
 | `m` | metric / number | `[[~12M records\|m]]` |
 | `c` | client / organisation | `[[state agriculture department\|c]]` |
-| `k` | matches a JD keyword | `[[data pipeline\|k,p]]` |
+| `k` | matches a JD keyword. Normally added automatically from `jd.yaml`; write it by hand only in an old single-file bank | `[[data pipeline\|k,p]]` |
 | `*` | bold in today's resume (lets a profile reproduce it exactly) | `[[40 years of gridded data\|*,m]]` |
 
 Plain text is escaped for LaTeX automatically: `& % $ # _` work as typed, `~` becomes ∼, `--` becomes an en dash.
@@ -81,3 +77,28 @@ Plain text is escaped for LaTeX automatically: `& % $ # _` work as typed, `~` be
 ## Skills `proof`
 
 `compare.py` calls a listed skill an **orphan** when no bullet mentions it. By default it looks for the skill's name up to the first `(` or `/`. Give `proof: [patterns]` when the bullets use another word (e.g. VADER proven by "sentiment").
+
+## The JD overlay: `jd.yaml`
+
+One per application. Pass it to `assemble.py` and `compare.py` with `--jd jd.yaml`.
+
+```yaml
+role: Senior Data Scientist, Example Climate Lab
+keywords:                  # keyword: [text patterns, case-insensitive]
+  forecasting: [forecast]
+  geospatial: [geospatial, GeoPandas]
+  mentoring: [mentor]
+phrases: [Mentored 4 analysts]   # extra phrases to treat as JD matches
+skills: [python, sarima]         # skill ids that count as JD skills
+priority: {mentor: 1}            # this job only: keep the mentoring bullet
+```
+
+At build time:
+- A tagged phrase (`[[...|tags]]`) that contains a keyword pattern gets the `jd` tag. Patterns don't touch untagged text, so a pattern like `forecast` never bolds half a word.
+- A `phrases` entry inside a tagged phrase adds `jd` to it; in plain text it is wrapped as a new JD phrase that can be bolded.
+- A skill is a JD skill if it's listed under `skills` or its name contains a keyword pattern.
+- `priority` overrides the bank's priority for this job; unknown bullet ids stop the build.
+
+`assemble.py bank.yaml --jd jd.yaml --jd-check` prints each keyword with the bullets that prove it, `skills/summary only`, or `NO EVIDENCE` (ask the user before writing anything for it).
+
+An old single-file bank (with `jd_keywords:` and `k` tags inside it) still works without `--jd`.

@@ -1,0 +1,22 @@
+# One job's overlay on the bank (fictional example). Keep one jd.yaml per application.
+# keywords: keyword -> text patterns (case-insensitive). A tagged phrase in the bank that
+#   contains a pattern becomes a JD match (the "jd" tag) automatically.
+# phrases: exact phrases to treat as JD matches even if no pattern covers them; in plain
+#   text they are wrapped as new bold candidates.
+# skills: skill ids that count as JD skills (for skills_cluster: family_jd), on top of
+#   any skill whose name contains a keyword pattern.
+# priority: {bullet id: 1|2|3} changes for this job only (1 = must keep).
+role: Senior Data Scientist, Example Climate Lab
+keywords:
+  forecasting: [forecast]
+  data pipelines: [pipeline]
+  model validation: [validation]
+  geospatial: [geospatial, GeoPandas, rasterio]
+  climate / weather data: [rainfall, weather, climate]
+  A/B testing: [A/B]
+  mentoring: [mentor]
+  cloud (AWS): [AWS]
+phrases: [Mentored 4 analysts]
+skills: [python, sarima]
+priority:
+  mentor: 1     # the JD asks for mentoring, so keep it even when space is tight

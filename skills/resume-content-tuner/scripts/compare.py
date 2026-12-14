@@ -2,7 +2,7 @@
 """Compare resume variants built by assemble.py, side by side.
 
 Usage:
-  python3 compare.py bank.yaml variants/ [--names A B C] [--out variants/compare.md]
+  python3 compare.py bank.yaml variants/ [--jd jd.yaml] [--names A B C] [--out variants/compare.md]
       [--sheet variants/sheet.png] [--crop 0.25 0.75]
 
 Writes a Markdown report with:
@@ -19,6 +19,8 @@ With a single variant it works as a diagnosis of that resume.
 """
 import argparse, glob, json, os, re, sys
 import yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from assemble import load_bank
 
 NUM = re.compile(r"(?<![\w.])(\$?~?\d[\d,.]*\s?(?:%|K|M|B|Cr|x|\+)?)(?![\w])")
 
@@ -54,12 +56,13 @@ def bolded(text, bold):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("bank"); ap.add_argument("dir")
+    ap.add_argument("--jd", help="the same jd.yaml given to assemble.py")
     ap.add_argument("--names", nargs="*")
     ap.add_argument("--out")
     ap.add_argument("--sheet")
     ap.add_argument("--crop", nargs=2, type=float)
     a = ap.parse_args()
-    bank = yaml.safe_load(open(a.bank))
+    bank = load_bank(a.bank, a.jd)
     names = a.names or sorted(os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(a.dir, "*.json")))
     V = {n: json.load(open(os.path.join(a.dir, n + ".json"))) for n in names}
     if not V: sys.exit("no variant JSON files found")
