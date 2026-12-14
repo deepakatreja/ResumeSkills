@@ -2,7 +2,7 @@
 %  One-page ATS-friendly resume template (pdfLaTeX)
 %  Part of the latex-resume-typesetter skill.
 %
-%  FOUR SWITCHES. Change the defaults below, or override them from the
+%  FIVE SWITCHES. Change the defaults below, or override them from the
 %  command line without editing this file, e.g.:
 %    pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\input{resume.tex}"
 %
@@ -11,6 +11,7 @@
 %  \ResumeHeadings  smallcaps | caps
 %  \ResumeLayout    oneline (Company | Title | Place .... dates)
 %                   stacked (Company .... dates / Title .... Place, two lines)
+%  \ResumeSep       bullet (•) | pipe (bold |, sits on the baseline) | dot (·) | space
 %
 %  Tested default (scored best, 46/50): xcharter + justified + smallcaps
 %  Best sans-serif default (45/50):     source   + ragged    + smallcaps
@@ -19,6 +20,7 @@
 \providecommand{\ResumeAlign}{justified}
 \providecommand{\ResumeHeadings}{smallcaps}
 \providecommand{\ResumeLayout}{oneline}
+\providecommand{\ResumeSep}{bullet}
 
 \documentclass[10pt,a4paper]{article}   % body text size: 10pt (resume-formatter minimum)
 \usepackage[a4paper,margin=0.5in]{geometry}
@@ -79,7 +81,14 @@
 % Separator: the font's own bold | glyph, raised to sit on the baseline and resized to ascender
 % height. A typed | dips below the text; a drawn \rule renders unevenly (1 or 2 pixels wide
 % depending on where it lands on screen). The glyph renders evenly and stays a real | for ATS.
-\newcommand{\sep}{\hspace{0.5em}\resizebox{\width}{\fontcharht\font`l}{\raisebox{\depth}{\bfseries\textbar}}\hspace{0.5em}}
+% \ResumeSep picks the separator between fields:
+%   bullet (default): a mid-height dot, clear break with no baseline to line up, extracts as "•"
+%   pipe: the font's bold | raised to sit on the baseline and resized to ascender height
+%   dot: a small centred dot (quieter)    space: a wide gap only
+\ifdefstring{\ResumeSep}{pipe}{\newcommand{\sep}{\hspace{0.5em}\resizebox{\width}{\fontcharht\font`l}{\raisebox{\depth}{\bfseries\textbar}}\hspace{0.5em}}}{}
+\ifdefstring{\ResumeSep}{dot}{\newcommand{\sep}{\hspace{0.5em}\textperiodcentered\hspace{0.5em}}}{}
+\ifdefstring{\ResumeSep}{space}{\newcommand{\sep}{\hspace{1.6em}}}{}
+\providecommand{\sep}{\hspace{0.45em}\textbullet\hspace{0.45em}}
 % \role{Company}{Title}{Place}{Dates}: a new employer.
 % \subrole{Title}{Place}{Dates}: another title at the same employer (no company name repeated).
 \ifdefstring{\ResumeLayout}{stacked}{%

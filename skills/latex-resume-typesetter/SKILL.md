@@ -19,11 +19,11 @@ For the words on the page (bullets, keywords, tailoring), use `resume-bullet-wri
 
 | File | Purpose |
 |---|---|
-| `template/resume.tex` | The tested template, with four switches and every fix built in. Fictional sample content. |
+| `template/resume.tex` | The tested template, with five switches and every fix built in. Fictional sample content. |
 | `scripts/build_variants.py` | Builds every combination of the switches, runs automatic checks, renders PNGs and 2x2 comparison sheets |
 | `report/REPORT.md` | Plain-language study: how 16 designs were built, checked and scored, with screenshots |
 
-## The four switches
+## The five switches
 
 Set them at the top of `template/resume.tex`, or from the command line without editing:
 
@@ -36,6 +36,7 @@ pdflatex "\def\ResumeFont{source}\def\ResumeAlign{ragged}\def\ResumeHeadings{sma
 | `\ResumeFont` | `xcharter` (serif), `source` (Source Sans), `helvetica`, `fira` (Fira Sans) | `xcharter` |
 | `\ResumeAlign` | `justified` (both edges straight), `ragged` (straight left edge, natural right edge) | `justified` |
 | `\ResumeHeadings` | `smallcaps`, `caps` (ALL CAPS) | `smallcaps` |
+| `\ResumeSep` | `bullet` (•), `pipe` (bold \|, sits on the baseline), `dot` (·), `space` (wide gap only) | `bullet` |
 | `\ResumeLayout` | `oneline` (Company \| Title \| Place … dates), `stacked` (Company … dates, then *Title* … *Place* on a second line) | `oneline` |
 
 **Which to choose** (from the study in `report/REPORT.md`):
@@ -74,7 +75,7 @@ To change the content itself (clustering, what to bold, fewer bullets), use `res
 7. **Fira Sans defaults to old-style numbers** ("4 years" sits low). Load it with `lining`.
 8. **Small caps need a font that has them.** XCharter, Source Sans and Fira have real small caps; Helvetica's are weaker, so it gains the least from them.
 9. **Heading too close to its rule.** `\vspace` of -4pt or more under the heading makes the text sit on the line; -2pt leaves visible air.
-10. **A typed `|` dips below the text, and a drawn line renders unevenly.** The pipe hangs below the baseline, so between "Company | Title | Place" it pokes under the line the words sit on. Replacing it with a drawn `\rule` fixes the bottom, but a 1pt rule lands between screen pixels and shows up 1 or 2 pixels wide, so some separators look bolder than others. The template's `\sep` uses the font's own **bold** `|` glyph instead, raised onto the baseline and resized to ascender height: `\resizebox{\width}{\fontcharht\font`l}{\raisebox{\depth}{\bfseries\textbar}}` (needs `graphicx`). It renders evenly and still extracts as a real `|` for ATS.
+10. **Separators: a typed `|` dips below the text, and a drawn line renders unevenly.** The pipe hangs below the baseline, so between fields it pokes under the line the words sit on. A drawn `\rule` fixes the bottom, but a 1pt rule lands between screen pixels and shows up 1 or 2 pixels wide, so some separators look bolder than others. `\ResumeSep{pipe}` uses the font's own bold `|`, raised onto the baseline and resized to ascender height (`\resizebox{\width}{\fontcharht\font`l}{\raisebox{\depth}{\bfseries\textbar}}`, needs `graphicx`); it renders evenly but looks slightly short next to capitals. The default `\ResumeSep{bullet}` (•) avoids the problem entirely: it sits at mid-height, so there is no edge to line up, it separates as clearly as a bold pipe, and it extracts as "•" for ATS. `space` extracts as separate words with no separator, so prefer it only for print.
 
 ## Workflow
 

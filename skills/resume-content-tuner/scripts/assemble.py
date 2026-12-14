@@ -23,7 +23,7 @@ TAG_ALIASES = {"t": "tech", "tech": "tech", "tool": "tech", "p": "product", "pro
 SPAN = re.compile(r"\[\[(.+?)\|([^\]]+)\]\]")
 
 DEFAULT_PROFILE = {
-    "font": "xcharter", "align": "justified", "headings": "smallcaps", "layout": "stacked",
+    "font": "xcharter", "align": "justified", "headings": "smallcaps", "layout": "stacked", "sep": "bullet",
     "skills_cluster": "flat",      # flat | family | family_jd
     "exp_cluster": "none",         # none | group | lead | subhead
     "theme_order": "jd",           # "jd" (most JD-tagged theme first) or a list of theme ids
@@ -185,7 +185,7 @@ def render_skills(bank, prof):
 def assemble(bank, prof, template):
     pre = open(template).read().split(r"\begin{document}")[0]
     defs = "\n".join(rf"\def\{m}{{{prof[k]}}}" for m, k in
-                     [("ResumeFont", "font"), ("ResumeAlign", "align"), ("ResumeHeadings", "headings"), ("ResumeLayout", "layout")])
+                     [("ResumeFont", "font"), ("ResumeAlign", "align"), ("ResumeHeadings", "headings"), ("ResumeLayout", "layout"), ("ResumeSep", "sep")])
     pre = defs + "\n" + pre  # \def before \providecommand wins
     h = bank["header"]
     body = [r"\begin{document}", r"\begin{center}",
